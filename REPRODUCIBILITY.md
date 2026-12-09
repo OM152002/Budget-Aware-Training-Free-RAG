@@ -275,17 +275,21 @@ Each stage validates its inputs. The integrity check requires complete question 
 
 ## 9. Reproducibility findings
 
-The graph and passage rankings were regenerated on Linux. The original 60-question prefilter verification was executed, and E0 completed all ten questions using MLX on an NVIDIA A100 GPU inside a Python 3.13.1 Debian 12 Apptainer container. CUDA runtime and CCCL headers resolved the initial inference setup issue. No frozen method or runner code was modified.
+The graph and passage rankings were regenerated on Linux. A five-question prefilter verification was performed, and E0 completed all ten questions using MLX on an NVIDIA A100 GPU inside a Python 3.13.1 Debian 12 Apptainer container. The experiment successfully resumed after the first question. No frozen method or runner code was modified.
 
-The E0 manifest matched the frozen method code, runner code, Python version, and model fingerprint. Three artifact hashes differed (the graph, seed CSV, and seed score JSONL), as did five library versions (`torch`, `sentence-transformers`, `transformers`, `numpy`, and `pandas`).
+The reconstructed graph passed all internal verification checks and contained 21,742 nodes and 396,831 edges, compared with 21,742 nodes and 396,897 edges in the original graph. Seed retrieval validation also passed. The prefilter verification produced zero real mismatches against SAGE across 30 comparison cases. However, cached and cache-free rankings were identical in only 13 of 15 cases, with a maximum absolute score difference of approximately 1.43 × 10⁻⁷. The frozen experiments use cache-free scoring.
+
+The E0 manifest matched the frozen method code, runner code, Python version, model fingerprint, and all seven recorded library versions. Three artifact hashes differed: the reconstructed graph, seed CSV, and seed score JSONL.
 
 | E0 comparison | Agreement |
 |---|---:|
 | Initial seed lists | 9/10 |
-| Ordered final retrieved passages | 8/10 |
+| Ordered final retrieved passages | 7/10 |
 | Budget consumption, controller call counts, and termination reasons | 10/10 |
-| Strict record equality excluding timing | 0/10 |
+| Strict record equality excluding timing and evaluation fields | 0/10 |
 
-Seven questions differed only in logged prefilter scores by at most 0.000001. One had different candidate counts and ordering but identical selected passages. Another began with different seeds, establishing a functional seed-ranking discrepancy. The remaining question produced a different fourth-step controller action despite identical candidate IDs and ordering and near-identical scores, suggesting a possible inference-level difference. Graph neighborhood differences also suggest that the graph hash mismatch is not merely serialization-related. These findings do not establish GPU hardware as the sole cause.
+Seven questions differed only in their recorded traversal steps. Three questions produced different final retrieved passages, including one that began with different initial seeds. Raw controller outputs were not identical across the complete experiment. The strict E0 verification therefore returned `ALL_PASS: false`.
 
-The Linux attempt demonstrates successful cross-platform execution and partial behavioral reproducibility, not exact reproduction or agreement on aggregate recall. The original frozen graph and seed files had not been obtained at the time of writing. Further work should compare the frozen and regenerated artifacts structurally, rerun E0 with the newly supplied pinned dependencies and original artifacts, and evaluate the effect on retrieval effectiveness. Full-scale experiment execution and analysis remain unverified on Linux.
+The differences in graph edge counts and initial seed lists establish that the artifact discrepancies extend beyond file serialization. Although all recorded library versions and model fingerprints matched, the available evidence does not isolate the effects of graph reconstruction, seed retrieval, numerical precision, or hardware-dependent inference on the observed discrepancies.
+
+The Linux experiment demonstrates successful cross-platform execution and partial behavioral reproducibility. Exact reproduction and agreement on aggregate recall remain unverified. Further work should compare the frozen and regenerated artifacts structurally, rerun E0 using the original frozen graph and passage rankings, and evaluate the effect of the observed discrepancies on retrieval effectiveness. Full-scale experiment execution and analysis remain unverified on Linux.
