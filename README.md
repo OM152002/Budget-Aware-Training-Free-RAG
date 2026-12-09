@@ -88,6 +88,7 @@ The paired statistics, per-budget comparisons and every caveat are in [`RESULTS_
 | [`analysis/tables/TABLES.md`](analysis/tables/TABLES.md) · [`analysis/figures/`](analysis/figures/) | Tables T1–T6 and figures F1–F5 |
 | [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) · [`ANALYSIS_PLAN.md`](ANALYSIS_PLAN.md) | What was run, and how it was scored and tested |
 | [`Project_C_Updated_Phase_Wise_PRD.md`](Project_C_Updated_Phase_Wise_PRD.md) | Project scope and research questions |
+| [`quality-cost-analysis/`](quality-cost-analysis/) | Recall versus inference cost, and one traced example |
 
 <details>
 <summary><b>Code layout</b></summary>
@@ -106,25 +107,80 @@ The paired statistics, per-budget comparisons and every caveat are in [`RESULTS_
 
 </details>
 
-<details>
-<summary><b>Reproducibility and what isn't included</b></summary>
+## Dependencies
 
-All methods, prompts and settings were frozen before the final runs. `experiments/FROZEN.json` records hashes of the code, data, model and libraries, and every analysis step checks the outputs of the step before it.
+- **Hardware.** The SLM runs through [MLX](https://github.com/ml-explore/mlx), so the controller needs an Apple silicon Mac. Everything else runs on CPU. Our runs used an M3 MacBook Air.
+- **Python 3.13.1** with the pinned packages in [`requirements.txt`](requirements.txt). It also pins the packages the imported SAGE modules needed in our environment; SAGE's full `requirements.txt` was not installed.
+- **SAGE code.** [CoRAL-ASU/sage](https://github.com/CoRAL-ASU/sage) at commit `405d5f5`, cloned into `sage/` and used unmodified.
+- **Model.** [`mlx-community/Qwen3-4B-Instruct-2507-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit) at revision `50d4277`. `mlx-lm` downloads it on first use. Decoding is greedy.
 
-Left out of the repository for size, and available on request:
-- the reconstructed graph and its caches;
-- seed and pre-filter rankings;
-- per-question experiment outputs and scores.
+```bash
+git clone https://github.com/OM152002/Budget-Aware-Training-Free-RAG.git
+cd Budget-Aware-Training-Free-RAG
+git clone https://github.com/CoRAL-ASU/sage.git sage && git -C sage checkout 405d5f5
+python3.13 -m venv .venv-sage
+.venv-sage/bin/pip install -r requirements.txt
+```
 
-Also needed but not included:
-- the SAGE code: [CoRAL-ASU/sage](https://github.com/CoRAL-ASU/sage) at commit `405d5f5`;
-- the SAGE artifacts: Hugging Face `prasham1515/SAGE`.
+## Data access
 
-Without the large files, the analysis scripts stop at their input checks. The committed tables and figures are the final results.
+| What | Where it comes from | Where it goes |
+|---|---|---|
+| OTT-QA document chunks and gold labels, as processed by the SAGE authors | Hugging Face dataset [`prasham1515/SAGE`](https://huggingface.co/datasets/prasham1515/SAGE) | `sage_hf_artifacts/raw/`, with `docs_chunks_1.zip` extracted to `sage_hf_artifacts/extracted/docs_chunks_1/` |
+| Reconstructed document graph (21,742 nodes, 396,897 edges) | Rebuilt from the chunks with `graph_reconstruction/build_graph.py` (about 6 minutes on CPU) | `graph_reconstruction/runs/docgraph_k200_q99_20261023/` |
+| Seed rankings | Rebuilt with `seed_retrieval/run_seeds.py` | `seed_retrieval/runs/seeds_fusionA_top100_seed0_runA/` |
 
-**Environment:**
-- Python 3.13, with `mlx` 0.32.4, `mlx-lm` 0.32.2, `torch` 2.14.1, `sentence-transformers` 6.1.0.
-- Model: `mlx-community/Qwen3-4B-Instruct-2507-4bit` at revision `50d4277`, greedy decoding.
-- Run commands are in [`experiments/README.md`](experiments/README.md).
+The question sets (TEST-1704, NEW-1654, SUB-300, DEV-24) are frozen in [`experiments/question_sets.json`](experiments/question_sets.json). The graph, the seed rankings and the per-question experiment outputs are left out of the repository for size. The team can share them on request.
 
-</details>
+## How to reproduce the results
+
+Run all commands from the repository root. The graph and seed steps need `export OMP_NUM_THREADS=1 PYTHONHASHSEED=0`.
+
+**1. Check the committed results (no large files needed).** The final tables and figures are committed. These checks confirm they are complete and match their manifests, and that every number in [`RESULTS_INTERPRETATION.md`](RESULTS_INTERPRETATION.md) traces back to them:
+
+```bash
+python -m analysis.check_report_assets
+.venv-sage/bin/python -P -s analysis/verify_interpretation.py
+```
+
+**2. Rebuild the inputs.** See [`graph_reconstruction/README.md`](graph_reconstruction/README.md) and [`seed_retrieval/README.md`](seed_retrieval/README.md) for each step.
+
+```bash
+.venv-sage/bin/python -I graph_reconstruction/build_graph.py graph_reconstruction/runs/<new_dir>
+.venv-sage/bin/python -P -s seed_retrieval/run_seeds.py seed_retrieval/runs/<new_dir>
+```
+
+**3. Run the experiments.** [`experiments/README.md`](experiments/README.md) lists every experiment (E1–E4c) and its command. Each run resumes if interrupted, and it refuses to start if any frozen file has changed. For example, the main SLM run:
+
+```bash
+.venv-sage/bin/python -P -s experiments/run_experiment.py E1 experiments/runs/E1_slm_B4_new1654
+```
+
+**4. Score and analyse.** Each step checks the hashes of the step before it.
+
+```bash
+.venv-sage/bin/python -P -s analysis/integrity_checks.py
+.venv-sage/bin/python -P -s analysis/score.py
+.venv-sage/bin/python -P -s analysis/stats.py
+.venv-sage/bin/python -P -s analysis/tables.py
+.venv-sage/bin/python -P -s analysis/figures.py
+```
+
+Without the large files, the analysis scripts stop at their input checks. All methods, prompts and settings were frozen before the final runs; [`experiments/FROZEN.json`](experiments/FROZEN.json) records the hashes of the code, data, model and libraries.
+
+## License and copyright
+
+© 2026 Om Patel, Divy Mukeshbhai Bhanderi, Krushik Hareshbhai Rakholia, David Close, Sai Rithwik Reddy Chirra
+
+Developed as a course project for **CSE 576: Topics in NLP, Fall 2026**, at **Arizona State University**. Course instructor: **Dr. Vivek Gupta**.
+
+The code and documentation in this repository are released under the [MIT License](LICENSE). This covers our own source code, scripts, tests, analysis outputs, tables, figures and write-ups.
+
+Third-party components keep their own licenses and are not covered by our license:
+
+| Component | License | How we use it |
+|---|---|---|
+| [SAGE](https://github.com/CoRAL-ASU/sage) code | MIT | Imported unmodified at runtime. Not redistributed here |
+| [SAGE processed artifacts](https://huggingface.co/datasets/prasham1515/SAGE) | Apache 2.0 | Corpus and gold labels. Not redistributed here |
+| [OTT-QA](https://github.com/wenhuchen/OTT-QA) | MIT. Its passages come from Wikipedia, whose text is available under CC BY-SA | Questions, chunk IDs and short passage excerpts appear in some committed run logs |
+| [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) (MLX 4-bit conversion) | Apache 2.0 | Controller model, downloaded at run time. Not redistributed here |

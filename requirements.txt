@@ -1,0 +1,25 @@
+# Versions used for the frozen experiments (see experiments/FROZEN.json).
+# Python 3.13.1 on Apple silicon (MLX).
+
+# Our code
+mlx==0.32.4
+mlx-lm==0.32.2
+torch==2.14.1
+sentence-transformers==6.1.0
+transformers==5.19.0
+numpy==2.2.6
+pandas==3.0.6
+faiss-cpu==1.15.1
+networkx==3.7
+matplotlib==3.11.2
+psutil==7.2.2
+
+# Needed by the SAGE modules we import (a subset of sage/requirements.txt)
+loguru==0.7.3
+pydantic==2.14.1
+python-dotenv==1.2.4
+scikit-learn==1.9.1
+scipy==1.18.1
+tqdm==4.70.1
+plotly==7.1.0
+seaborn==0.13.2
