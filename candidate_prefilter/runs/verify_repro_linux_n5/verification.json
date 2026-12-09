@@ -1,0 +1,29 @@
+{
+  "V1_cache_vs_cache_free": {
+    "cases": 15,
+    "ranking_identical": 13,
+    "max_score_abs_diff": 1.4305114748314196e-07,
+    "topm_identical": {
+      "5": 14,
+      "10": 14,
+      "20": 14,
+      "50": 14
+    },
+    "PASS": false
+  },
+  "V2_vs_sage_get_graph_neighbors": {
+    "cases": 30,
+    "same_set": 30,
+    "differs_only_by_boundary_ties": 0,
+    "real_mismatch": 0,
+    "examples": [],
+    "PASS": true
+  },
+  "timing_s": {
+    "warm_questions": 5,
+    "warm_total": 8.9,
+    "per_call_cached_mean": 0.047,
+    "per_call_cache_free_mean": 0.117
+  },
+  "ALL_PASS": false
+}

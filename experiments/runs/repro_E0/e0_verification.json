@@ -1,0 +1,115 @@
+{
+  "questions": 10,
+  "identical_excluding_timing": 0,
+  "mismatches": [
+    {
+      "q": "be40cab6992a7001",
+      "keys": [
+        "steps"
+      ]
+    },
+    {
+      "q": "ac71b4047b3b8445",
+      "keys": [
+        "steps"
+      ]
+    },
+    {
+      "q": "d8d49209ccf5ec99",
+      "keys": [
+        "steps"
+      ]
+    },
+    {
+      "q": "e247e213ae53d611",
+      "keys": [
+        "explored_text_duplicate_members",
+        "retrieved_nodes",
+        "steps",
+        "traversal_history"
+      ]
+    },
+    {
+      "q": "b35ea988f8953c9b",
+      "keys": [
+        "steps"
+      ]
+    },
+    {
+      "q": "0fb42dbb6a436ade",
+      "keys": [
+        "steps"
+      ]
+    },
+    {
+      "q": "b19e1cc6211cbf4d",
+      "keys": [
+        "explored_text_duplicate_members",
+        "input_tokens",
+        "retrieved_nodes",
+        "seed_nodes",
+        "steps",
+        "traversal_history"
+      ]
+    },
+    {
+      "q": "d7841c0007a8d265",
+      "keys": [
+        "explored_text_duplicate_members",
+        "retrieved_nodes",
+        "steps",
+        "traversal_history"
+      ]
+    },
+    {
+      "q": "4037dc748da051f5",
+      "keys": [
+        "steps"
+      ]
+    },
+    {
+      "q": "0d2a7b955529b320",
+      "keys": [
+        "steps"
+      ]
+    }
+  ],
+  "fields_compared": [
+    "budget_allocated",
+    "budget_used",
+    "explore_steps",
+    "explored_text_duplicate_members",
+    "input_tokens",
+    "invalid_outputs",
+    "output_tokens",
+    "query",
+    "query_id",
+    "retries",
+    "retrieved_nodes",
+    "seed_nodes",
+    "slm_calls",
+    "steps",
+    "termination_reason",
+    "traversal_history"
+  ],
+  "raw_outputs_identical": false,
+  "order_matches_pilot50_prefix": true,
+  "frozen_code_hashes_match_heldout": {
+    "slm_controller/controller.py": true,
+    "slm_controller/mlx_backend.py": true,
+    "adaptive_traversal/traversal.py": true,
+    "candidate_prefilter/sage_prefilter.py": true,
+    "traversal_adapter/graph_seed_adapter.py": true
+  },
+  "manifest_fingerprints": {
+    "code": 8,
+    "runner_code": 3,
+    "artifacts": 6,
+    "model": 3,
+    "libraries": 7,
+    "python": "3.13.1"
+  },
+  "tampered_config_aborts": true,
+  "abort_message_first_line": "config.B: stored=4 current=8",
+  "ALL_PASS": false
+}
