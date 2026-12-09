@@ -23,3 +23,4 @@ scipy==1.18.1
 tqdm==4.70.1
 plotly==7.1.0
 seaborn==0.13.2
+umap-learn>=0.5

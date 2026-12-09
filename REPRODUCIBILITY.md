@@ -36,15 +36,6 @@ python -m pip check
 export OMP_NUM_THREADS=1 PYTHONHASHSEED=0
 ```
 
-The pinned requirements were supplied after the Linux reproduction attempt; the complete pinned installation on Linux has not been validated. Record any necessary dependency substitutions rather than silently changing versions. CPU-only retrieval stages do not require MLX inference.
-
-To check the committed report assets without rerunning the experiments:
-
-```bash
-python -m analysis.check_report_assets
-python -P -s analysis/verify_interpretation.py
-```
-
 ## 2. Graph reconstruction
 
 Download the SAGE-processed OTT-QA artifacts from [prasham1515/SAGE](https://huggingface.co/datasets/prasham1515/SAGE):
