@@ -1,0 +1,101 @@
+{
+ "M5": {
+  "method": "M5",
+  "counts": {
+   "new_gold_recovered": 245,
+   "q_with_remaining_gold": 1322,
+   "remaining_gold": 1764,
+   "visible_step1": 326,
+   "visible_step1_recovered": 180,
+   "q_hidden_step1": 1097,
+   "q_exposed_later": 122,
+   "q_recovered_exposed": 64,
+   "hidden_step1": 1438,
+   "exposed_newly_reachable": 109,
+   "exposed_re_ranked": 16,
+   "exposed_newly_reachable_recovered": 55,
+   "exposed_re_ranked_recovered": 10
+  },
+  "exposure_first_step": {
+   "2": 54,
+   "3": 38,
+   "4": 33
+  },
+  "depth_by_category": {
+   "all_gold_in_seeds": {
+    "n": 382,
+    "mean_expansions": 3.539,
+    "stop_rate": 0.162
+   },
+   "reachable_filtered": {
+    "n": 111,
+    "mean_expansions": 3.856,
+    "stop_rate": 0.045
+   },
+   "reachable_top20": {
+    "n": 304,
+    "mean_expansions": 3.776,
+    "stop_rate": 0.105
+   },
+   "unreachable_1hop": {
+    "n": 907,
+    "mean_expansions": 3.738,
+    "stop_rate": 0.097
+   }
+  },
+  "stops": {
+   "n": 187,
+   "with_gold_pending": 113,
+   "with_pending_gold_in_view": 19
+  }
+ },
+ "M4": {
+  "method": "M4",
+  "counts": {
+   "new_gold_recovered": 175,
+   "q_with_remaining_gold": 1322,
+   "remaining_gold": 1764,
+   "visible_step1": 326,
+   "visible_step1_recovered": 135,
+   "q_hidden_step1": 1097,
+   "q_exposed_later": 106,
+   "q_recovered_exposed": 40,
+   "hidden_step1": 1438,
+   "exposed_newly_reachable": 95,
+   "exposed_newly_reachable_recovered": 40,
+   "exposed_re_ranked": 15
+  },
+  "exposure_first_step": {
+   "2": 46,
+   "3": 33,
+   "4": 31
+  },
+  "depth_by_category": {
+   "all_gold_in_seeds": {
+    "n": 382,
+    "mean_expansions": 4.0,
+    "stop_rate": 0.0
+   },
+   "reachable_filtered": {
+    "n": 111,
+    "mean_expansions": 4.0,
+    "stop_rate": 0.0
+   },
+   "reachable_top20": {
+    "n": 304,
+    "mean_expansions": 4.0,
+    "stop_rate": 0.0
+   },
+   "unreachable_1hop": {
+    "n": 907,
+    "mean_expansions": 3.996,
+    "stop_rate": 0.0
+   }
+  },
+  "stops": {
+   "n": 0,
+   "with_gold_pending": 0,
+   "with_pending_gold_in_view": 0
+  }
+ }
+}
